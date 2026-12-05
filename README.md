@@ -41,27 +41,33 @@ go get github.com/hairglasses-studio/agent-consensus
 ```go
 bus := consensus.NewBus(100)
 coord := consensus.NewCoordinator(bus)
-
 action := consensus.Action{Kind: "merge_pr", Target: "pr-42"}
 
-// Agent A proposes.
-outA, _ := coord.Propose(ctx, consensus.ProposalRequest{
-	AgentID: "agent-a",
-	Action:  action,
-	Quorum:  2,
-	Timeout: time.Second,
-})
+type result struct {
+	out consensus.Outcome
+	err error
+}
+results := make(chan result, 2)
+for _, agent := range []string{"agent-a", "agent-b"} {
+	go func(id string) {
+		out, err := coord.Propose(ctx, consensus.ProposalRequest{
+			AgentID: id, Action: action, Quorum: 2, Timeout: time.Second,
+		})
+		results <- result{out, err}
+	}(agent)
+}
 
-// Agent B independently proposes the *same* action — joins A's proposal.
-outB, _ := coord.Propose(ctx, consensus.ProposalRequest{
-	AgentID: "agent-b",
-	Action:  action,
-	Quorum:  2,
-	Timeout: time.Second,
-})
-
-// outA.Proceed == true  (agent-a is the leader and quorum was reached)
-// outB.Proceed == false (agent-b joined but does not also get to act)
+// Both agents vote on the same action. Once quorum is reached, both see
+// approval, and only the elected leader sees Proceed == true.
+for i := 0; i < 2; i++ {
+	r := <-results
+	if r.err != nil {
+		fmt.Printf("proposal failed: %v\n", r.err)
+		continue
+	}
+	fmt.Printf("status=%s proceed=%t votes=%d/%d\n",
+		r.out.Status, r.out.Proceed, r.out.ApprovalCount, r.out.Quorum)
+}
 ```
 
 An agent can also vote against a proposal it didn't originate:
