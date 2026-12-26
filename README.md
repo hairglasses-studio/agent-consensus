@@ -177,14 +177,17 @@ Each guarantee names the test in `propose_test.go` that proves it.
   proceeds: `TestCoordinatorDissentEscalates`.
 - `Params` order does not change the action key:
   `TestActionKeyStableForParamOrder`.
-- Non-goal: no persistence. State is in memory, and a resolved action key is
-  never reopened, so a later `Propose` of the same action returns the stored
-  outcome.
+- Non-goal: no persistence. State is in memory and is lost on restart.
 - Non-goal: no agent authentication and no Byzantine fault tolerance. Any
   caller that supplies an agent ID can vote under it.
-- Non-goal: no tests yet cover the `Bus` (drop-on-full, history bound) or
-  the default quorum and timeout; treat those as documented behavior read
-  from `bus.go` and `propose.go`.
+
+Behaviour without a dedicated test (read from the code, not proven by a test):
+
+- A resolved action key is never reopened, so a later `Propose` of the same
+  action returns the stored outcome.
+- `Proceed` is granted to the leader once (`proceedClaimed`).
+- The default quorum (2) and timeout (750ms).
+- The `Bus`: drop-on-full for a slow subscriber and the history bound.
 
 ## Where this fits
 
