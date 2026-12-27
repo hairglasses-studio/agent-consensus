@@ -152,7 +152,8 @@ out, _ := coord.Respond(ctx, consensus.VoteRequest{
 ```
 
 See [`example/main.go`](example/main.go) for a runnable end-to-end demo
-(`go run ./example`).
+(`go run ./example`). The package also has runnable examples with checked
+output in [`example_test.go`](example_test.go), which pkg.go.dev shows.
 
 ## Events
 
@@ -201,6 +202,13 @@ work, with fencing) and
 (where each agent works), and sits beside a tool front door like
 [mcp-gateway](https://github.com/hairglasses-studio/mcp-gateway) in a
 larger agent harness.
+
+## How it was built
+
+The owner designed the package and directed AI coding agents to write most
+of the code. The CI checks (gofmt, `go vet`, race-enabled tests and
+`govulncheck`) gate every change. A few commits in the history carry an AI
+co-author trailer.
 
 ## Status
 
