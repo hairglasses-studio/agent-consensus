@@ -207,12 +207,12 @@ larger agent harness.
 
 The owner designed the package and directed AI coding agents to write most
 of the code. The CI checks (gofmt, `go vet`, race-enabled tests and
-`govulncheck`) gate every change. A few commits in the history carry an AI
+`govulncheck`) gate every change. One commit in the history carries an AI
 co-author trailer.
 
 ## Status
 
-No tagged releases yet. The API may change before v1.0.
+Latest release is v0.1.0. The API may change before v1.0.
 
 ## Related
 
