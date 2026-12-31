@@ -1,5 +1,7 @@
 # agent-consensus
 
+> **Maintenance has ended.** The source and documentation remain available for existing Go imports and reference. No further releases or fixes are planned.
+
 [![ci](https://github.com/hairglasses-studio/agent-consensus/actions/workflows/ci.yml/badge.svg)](https://github.com/hairglasses-studio/agent-consensus/actions/workflows/ci.yml) [![Go Reference](https://pkg.go.dev/badge/github.com/hairglasses-studio/agent-consensus.svg)](https://pkg.go.dev/github.com/hairglasses-studio/agent-consensus) [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 
 A quorum-before-you-act primitive for multi-agent systems.
